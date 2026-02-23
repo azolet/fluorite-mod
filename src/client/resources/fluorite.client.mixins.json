@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "it.argo.mc.mixin.client",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"FluoriteClientMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

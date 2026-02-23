@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "fluorite",
+	"version": "${version}",
+	"name": "Fluorite",
+	"description": "Adds Fluorite blocks that glow at night.",
+	"authors": [
+		"WR4ITH1083",
+		"MistyNora1420"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/fluorite/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"it.argo.mc.FluoriteMod"
+		],
+		"client": [
+			"it.argo.mc.FluoriteModClient"
+		]
+	},
+	"mixins": [
+		"fluorite.mixins.json",
+		{
+			"config": "fluorite.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.2",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
