@@ -3,11 +3,13 @@ package it.argo.mc;
 import it.argo.mc.block.FluoriteBlock;
 import it.argo.mc.world.FluoriteWorldGen;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
+import net.minecraft.particle.SimpleParticleType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
@@ -23,19 +25,35 @@ public class FluoriteMod implements ModInitializer {
 
     public static final Identifier FLUORITE_BLOCK_ID = Identifier.of(MOD_ID, "fluorite_block");
     public static final RegistryKey<Block> FLUORITE_BLOCK_KEY = RegistryKey.of(RegistryKeys.BLOCK, FLUORITE_BLOCK_ID);
-    public static final RegistryKey<Item> FLUORITE_ITEM_KEY = RegistryKey.of(RegistryKeys.ITEM, FLUORITE_BLOCK_ID);
+    public static final RegistryKey<Item> FLUORITE_BLOCK_ITEM_KEY = RegistryKey.of(RegistryKeys.ITEM, FLUORITE_BLOCK_ID);
+
+    public static final Identifier FLUORITE_DUST_ID = Identifier.of(MOD_ID, "fluorite_dust");
+    public static final RegistryKey<Item> FLUORITE_DUST_KEY = RegistryKey.of(RegistryKeys.ITEM, FLUORITE_DUST_ID);
+
+    public static final SimpleParticleType FLUORITE_GLOW = FabricParticleTypes.simple();
 
     public static final Block FLUORITE_BLOCK = new FluoriteBlock(AbstractBlock.Settings.copy(Blocks.STONE)
             .registryKey(FLUORITE_BLOCK_KEY)
+            .strength(3.0f, 3.0f)
+            .requiresTool()
             .ticksRandomly()
             .luminance(state -> state.get(FluoriteBlock.LIT) ? 7 : 0));
+
+    public static final Item FLUORITE_DUST = new Item(new Item.Settings().registryKey(FLUORITE_DUST_KEY));
 
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Initializing Fluorite Mod...");
 
         Registry.register(Registries.BLOCK, FLUORITE_BLOCK_ID, FLUORITE_BLOCK);
-        Registry.register(Registries.ITEM, FLUORITE_BLOCK_ID, new BlockItem(FLUORITE_BLOCK, new Item.Settings().registryKey(FLUORITE_ITEM_KEY).useBlockPrefixedTranslationKey()));
+        Registry.register(Registries.ITEM, FLUORITE_BLOCK_ID, new BlockItem(FLUORITE_BLOCK, new Item.Settings().registryKey(FLUORITE_BLOCK_ITEM_KEY).useBlockPrefixedTranslationKey()));
+        Registry.register(Registries.ITEM, FLUORITE_DUST_ID, FLUORITE_DUST);
+        Registry.register(Registries.PARTICLE_TYPE, Identifier.of(MOD_ID, "fluorite_glow"), FLUORITE_GLOW);
+
+        net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(net.minecraft.item.ItemGroups.INGREDIENTS)
+                .register(content -> {
+                    content.add(FLUORITE_DUST);
+                });
 
         FluoriteWorldGen.register();
 	}

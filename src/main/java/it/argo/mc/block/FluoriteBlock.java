@@ -31,16 +31,9 @@ public class FluoriteBlock extends Block {
         boolean isDay = world.isDay();
         boolean isLit = state.get(LIT);
 
-        // Debug logging (remove later)
-        if (random.nextInt(10) == 0) { // Log only occasionally to avoid spam
-            System.out.println("FluoriteBlock randomTick at " + pos + ": isDay=" + isDay + ", isLit=" + isLit);
-        }
-
         if (isDay && isLit) {
-            System.out.println("Turning OFF Fluorite at " + pos);
             world.setBlockState(pos, state.with(LIT, false), 3);
         } else if (!isDay && !isLit) {
-            System.out.println("Turning ON Fluorite at " + pos);
             world.setBlockState(pos, state.with(LIT, true), 3);
         }
     }
