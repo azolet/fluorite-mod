@@ -1,6 +1,6 @@
 {
     "parent": "minecraft:block/cube_all",
     "textures": {
-        "all": "fluorite:block/fluorite_block"
+        "all": "fluorite:block/pure_fluorite_block"
     }
 }

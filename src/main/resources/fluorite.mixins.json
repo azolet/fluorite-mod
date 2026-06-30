@@ -3,7 +3,8 @@
 	"package": "it.argo.mc.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"FluoriteMixin"
+		"FluoriteMixin",
+		"HostileEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

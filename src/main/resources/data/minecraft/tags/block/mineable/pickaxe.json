@@ -1,1 +1,7 @@
-{ "replace": false, "values": [ "fluorite:fluorite_block" ] }
+{
+    "replace": false,
+    "values": [
+        "fluorite:fluorite_ore_block",
+        "fluorite:pure_fluorite_block"
+    ]
+}

@@ -8,10 +8,10 @@ import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 
-public class FluoriteBlock extends Block {
+public class FluoriteOreBlock extends Block {
     public static final BooleanProperty LIT = BooleanProperty.of("lit");
 
-    public FluoriteBlock(Settings settings) {
+    public FluoriteOreBlock(Settings settings) {
         super(settings);
         this.setDefaultState(this.getStateManager().getDefaultState().with(LIT, false));
     }

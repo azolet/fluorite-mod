@@ -1,4 +1,5 @@
 {
-    "block.fluorite.fluorite_block": "Fluorite Block",
+    "block.fluorite.fluorite_ore_block": "Fluorite Ore Block",
+    "block.fluorite.pure_fluorite_block": "Pure Fluorite Block",
     "item.fluorite.fluorite_dust": "Fluorite Dust"
 }

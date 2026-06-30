@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "lit=false": {
+            "model": "fluorite:block/fluorite_ore_block"
+        },
+        "lit=true": {
+            "model": "fluorite:block/fluorite_ore_block"
+        }
+    }
+}

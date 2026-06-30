@@ -6,7 +6,7 @@
         "targets": [
             {
                 "state": {
-                    "Name": "fluorite:fluorite_block",
+                    "Name": "fluorite:fluorite_ore_block",
                     "Properties": {
                         "lit": "false"
                     }
@@ -18,7 +18,7 @@
             },
             {
                 "state": {
-                    "Name": "fluorite:fluorite_block",
+                    "Name": "fluorite:fluorite_ore_block",
                     "Properties": {
                         "lit": "false"
                     }

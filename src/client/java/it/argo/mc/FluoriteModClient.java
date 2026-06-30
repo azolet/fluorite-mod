@@ -1,6 +1,6 @@
 package it.argo.mc;
 
-import it.argo.mc.block.FluoriteBlock;
+import it.argo.mc.block.FluoriteOreBlock;
 import it.argo.mc.particle.FluoriteGlowParticle;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -34,8 +34,8 @@ public class FluoriteModClient implements ClientModInitializer {
 
             for (BlockPos pos : BlockPos.iterate(min, max)) {
                 var state = world.getBlockState(pos);
-                if (!(state.getBlock() instanceof FluoriteBlock)) continue;
-                if (!state.get(FluoriteBlock.LIT)) continue;
+                if (!(state.getBlock() instanceof FluoriteOreBlock)) continue;
+                if (!state.get(FluoriteOreBlock.LIT)) continue;
 
                 // Emit 1 particle per visible lit block, from the top face surface
                 double x = pos.getX() + 0.1 + random.nextDouble() * 0.8;
